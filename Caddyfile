@@ -1,0 +1,19 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Preserve /api because Spring controllers and Gateway routes include it.
+	handle /api/* {
+		reverse_proxy api-gateway:8080
+	}
+
+	# Strip /realtime before forwarding. This supports both the WebSocket at
+	# /realtime and HTTP helpers such as /realtime/health and /presence.
+	handle_path /realtime* {
+		reverse_proxy room-realtime:4000
+	}
+
+	# SPA and static assets are the fallback only.
+	handle {
+		reverse_proxy frontend:5173
+	}
+}

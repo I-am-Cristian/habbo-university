@@ -1,0 +1,2 @@
+ALTER TABLE user_profiles ADD COLUMN IF NOT EXISTS gender VARCHAR(10);
+ALTER TABLE user_profiles ADD COLUMN IF NOT EXISTS avatar_config TEXT;

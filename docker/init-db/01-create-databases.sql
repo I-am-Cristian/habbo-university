@@ -1,0 +1,4 @@
+CREATE DATABASE user_db;
+CREATE DATABASE room_db;
+CREATE DATABASE chat_db;
+CREATE DATABASE social_db;

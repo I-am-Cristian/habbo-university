@@ -1,0 +1,56 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: development
+    ports:
+      - "3000:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - VITE_API_PROXY_TARGET=http://api-gateway:8080
+      - VITE_AUTH_PROXY_TARGET=http://auth-service:8081
+      - VITE_ROOM_REALTIME_URL=ws://localhost:4000
+      - VITE_REALTIME_PROXY_TARGET=http://room-realtime:4000
+    networks:
+      - habbo-network
+
+  api-gateway:
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+    networks:
+      - habbo-network
+
+  auth-service:
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+    networks:
+      - habbo-network
+
+  user-service:
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+    networks:
+      - habbo-network
+
+  room-service:
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+    networks:
+      - habbo-network
+
+  chat-service:
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+    networks:
+      - habbo-network
+
+  social-service:
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+    networks:
+      - habbo-network
+
