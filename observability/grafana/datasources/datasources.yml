@@ -2,6 +2,7 @@ apiVersion: 1
 
 datasources:
   - name: Prometheus
+    uid: prometheus
     type: prometheus
     access: proxy
     url: http://prometheus:9090
@@ -14,6 +15,7 @@ datasources:
       prometheusType: Prometheus
 
   - name: Loki
+    uid: loki
     type: loki
     access: proxy
     url: http://loki:3100
@@ -23,4 +25,5 @@ datasources:
       derivedFields:
         - name: TraceID
           matcherRegex: '"trace_id":"(\w+)"'
-          url: 'http://localhost:3000/explore?orgId=1&left={"datasource":"Loki","queries":[{"expr":"{trace_id=\\"$${__value.raw}\\"}"}]}'
+          datasourceUid: loki
+          url: '$${__value.raw}'

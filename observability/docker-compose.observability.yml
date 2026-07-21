@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # ============================================
   # Prometheus - Recolector de métricas
@@ -40,17 +38,18 @@ services:
     environment:
       - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-habbo123!}
-      - GF_SERVER_ROOT_URL=http://localhost:3000
+      - GF_SERVER_ROOT_URL=${GRAFANA_ROOT_URL:-http://localhost:3001}
       - GF_AUTH_ANONYMOUS_ENABLED=false
       - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-simple-json-datasource
     volumes:
       - grafana-data:/var/lib/grafana
       - ./grafana/datasources:/etc/grafana/provisioning/datasources:ro
-      - ./grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
     networks:
       - habbo-network
     ports:
-      - "127.0.0.1:3000:3000"  # Solo accesible vía túnel SSH
+      - "127.0.0.1:${GRAFANA_PORT:-3001}:3000"  # Evita colisionar con el frontend (:3000)
     depends_on:
       - prometheus
       - loki
@@ -106,7 +105,8 @@ services:
 # ============================================
 networks:
   habbo-network:
-    external: true  # Usa la red existente de tu docker-compose principal
+    external: true
+    name: ${HABBO_DOCKER_NETWORK:-habbo-university_habbo-network}
 
 volumes:
   prometheus-data:
