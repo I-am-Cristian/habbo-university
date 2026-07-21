@@ -3,6 +3,9 @@
 La pila incluye Prometheus, Grafana, Loki y Promtail. Debe iniciarse despues de
 la aplicacion principal, porque comparte su red de Docker.
 
+El servicio temporal `loki-init` ajusta los permisos del volumen persistente
+antes de iniciar Loki. Es normal que despues aparezca con estado `Exited (0)`.
+
 ```bash
 docker compose up -d
 docker compose -f observability/docker-compose.observability.yml up -d
