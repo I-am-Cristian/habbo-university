@@ -1,0 +1,158 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "collapsed": false,
+      "datasource": null,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 0},
+      "id": 1,
+      "panels": [],
+      "title": "📊 Disponibilidad y Estado",
+      "type": "row"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {"options": {"0": {"text": "DOWN", "color": "red"}}, "type": "value"},
+            {"options": {"1": {"text": "UP", "color": "green"}}, "type": "value"}
+          ],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]}
+        }
+      },
+      "gridPos": {"h": 4, "w": 4, "x": 0, "y": 1},
+      "id": 2,
+      "options": {"colorMode": "background", "graphMode": "none", "orientation": "auto"},
+      "targets": [{"expr": "up{job=~\"habbo-.*\"}", "legendFormat": "{{service}}"}],
+      "title": "Estado Servicios",
+      "type": "stat"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100}},
+      "gridPos": {"h": 4, "w": 4, "x": 4, "y": 1},
+      "id": 3,
+      "targets": [{"expr": "process_cpu_usage{job=~\"habbo-.*\"}", "legendFormat": "{{service}}"}],
+      "title": "CPU por Servicio",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "datasource": null,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 5},
+      "id": 4,
+      "panels": [],
+      "title": "🌐 Tráfico HTTP",
+      "type": "row"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"unit": "reqps"}},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 6},
+      "id": 5,
+      "targets": [{"expr": "sum by (service, uri, method, status) (rate(http_server_requests_seconds_count{job=~\"habbo-.*\"}[5m]))", "legendFormat": "{{service}} {{method}} {{status}}"}],
+      "title": "Requests/seg por endpoint",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"unit": "s"}},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 6},
+      "id": 6,
+      "targets": [{"expr": "sum by (service) (rate(http_server_requests_seconds_sum{job=~\"habbo-.*\"}[5m])) / sum by (service) (rate(http_server_requests_seconds_count{job=~\"habbo-.*\"}[5m]))", "legendFormat": "{{service}}"}],
+      "title": "Latencia Promedio (p50)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"unit": "reqps", "custom": {"drawStyle": "bars"}}},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 14},
+      "id": 7,
+      "targets": [{"expr": "sum by (service) (rate(http_server_requests_seconds_count{job=~\"habbo-.*\",status=~\"5..\"}[5m]))", "legendFormat": "{{service}}"}],
+      "title": "Errores HTTP 5xx",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"unit": "reqps", "custom": {"drawStyle": "bars"}}},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 14},
+      "id": 8,
+      "targets": [{"expr": "sum by (service, status) (rate(http_server_requests_seconds_count{job=~\"habbo-.*\",status=~\"4..\"}[5m]))", "legendFormat": "{{service}} {{status}}"}],
+      "title": "Errores HTTP 4xx",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "datasource": null,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 22},
+      "id": 9,
+      "panels": [],
+      "title": "💾 Recursos JVM",
+      "type": "row"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"unit": "bytes"}},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 23},
+      "id": 10,
+      "targets": [{"expr": "sum by (service) (jvm_memory_used_bytes{job=~\"habbo-.*\"})", "legendFormat": "{{service}}"}],
+      "title": "Memoria JVM Usada",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"unit": "bytes"}},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 23},
+      "id": 11,
+      "targets": [{"expr": "sum by (service) (jvm_memory_max_bytes{job=~\"habbo-.*\"})", "legendFormat": "{{service}}"}],
+      "title": "Memoria JVM Máxima",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "datasource": null,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 31},
+      "id": 12,
+      "panels": [],
+      "title": "📝 Logs (Loki)",
+      "type": "row"
+    },
+    {
+      "datasource": "Loki",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 32},
+      "id": 13,
+      "targets": [{"expr": "{job=\"docker\"} |= \"ERROR\"", "refId": "A"}],
+      "title": "Logs de Error",
+      "type": "logs"
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 30,
+  "style": "dark",
+  "tags": ["habbo", "observability", "arsw"],
+  "templating": {"list": []},
+  "time": {"from": "now-1h", "to": "now"},
+  "timepicker": {},
+  "timezone": "",
+  "title": "Habbo University - Observabilidad",
+  "uid": "habbo-observability",
+  "version": 1
+}

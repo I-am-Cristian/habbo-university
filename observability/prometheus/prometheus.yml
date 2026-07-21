@@ -1,0 +1,76 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'habbo-university'
+    replica: 'i-0ec752bbff08d948e'
+
+scrape_configs:
+  # ============================================
+  # Microservicios Java (Spring Boot + Actuator)
+  # ============================================
+  - job_name: 'habbo-api-gateway'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['api-gateway:8080']
+        labels:
+          service: 'api-gateway'
+          team: 'backend'
+
+  - job_name: 'habbo-auth-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['auth-service:8081']
+        labels:
+          service: 'auth-service'
+          team: 'backend'
+
+  - job_name: 'habbo-user-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['user-service:8082']
+        labels:
+          service: 'user-service'
+          team: 'backend'
+
+  - job_name: 'habbo-room-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['room-service:8083']
+        labels:
+          service: 'room-service'
+          team: 'backend'
+
+  - job_name: 'habbo-chat-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['chat-service:8084']
+        labels:
+          service: 'chat-service'
+          team: 'backend'
+
+  - job_name: 'habbo-social-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['social-service:8085']
+        labels:
+          service: 'social-service'
+          team: 'backend'
+
+  # ============================================
+  # Infraestructura
+  # ============================================
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          service: 'prometheus'
+
+  # ============================================
+  # Caddy (si expone métricas en :2019)
+  # ============================================
+  - job_name: 'caddy'
+    static_configs:
+      - targets: ['caddy:2019']
+        labels:
+          service: 'caddy'
